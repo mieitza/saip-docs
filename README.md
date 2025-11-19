@@ -1,645 +1,608 @@
-# Sentinel AIP Platform - Demo Scenarios Guide
+# Sentinel AIP — Operational AI Platform
 
-Complete guide for demonstrating the Sentinel AIP Platform capabilities across different use cases and audiences.
+**Owner:** Ventivo
+**Version:** 1.2
+**Date:** November 13, 2025
 
 ## Overview
 
-This directory contains 6 comprehensive demo scenarios designed to showcase the platform's capabilities. Each scenario tells a complete story, demonstrates multiple services working together, and highlights different aspects of the platform tailored to specific audiences and use cases.
+Sentinel AIP is a secure, enterprise/defense-grade platform that connects LLMs and AI agents to operational data and systems. It enables human-in-the-loop decisioning, workflow automation, and embedded applications with hard guardrails, auditability, and model choice (self-hosted or external).
+
+### Key Capabilities
+
+- **Advanced RAG System**: 6 retrieval strategies (vector, hybrid, re-ranking, agentic, knowledge graph, fusion) for enterprise-grade search
+- **Model Gateway**: OpenAI-compatible API routing to self-hosted (vLLM) or external (OpenAI, Anthropic, Azure) LLMs
+- **Agent Studio**: Build and deploy AI agents with enterprise context, tools, versioning, and monitoring
+- **Comprehensive SDKs**: Python, TypeScript/JavaScript, and CLI tools for seamless integration
+- **Testing & Evaluation**: Red team testing, vulnerability tracking, and model comparison dashboards
+- **Guardrails System**: PII detection, content safety, and custom policy enforcement
+- **Geospatial Intelligence**: Signal source localization with TDOA, FDOA, and LOB analysis
+- **Workflow Builder**: Visual multi-agent workflow designer with React Flow
+- **Ontology-Anchored Apps**: Ground reasoning in operational truth with objects, relationships, and permissions
+- **Tool/Action Framework**: Orchestrate operational workflows with approvals and rollbacks
+- **Security & Governance**: RBAC/ABAC, encryption, audit trails, and compliance
+- **Multi-Deployment**: Cloud, on-premises, air-gapped, and edge environments
+
+### What's New in v1.2
+
+#### 🎨 Frontend Applications (6 Complete Studios)
+- **RAG Studio**: Knowledge base management with document upload and search
+- **Agent Studio**: Visual agent builder with session management
+- **Geospatial Studio**: Signal source localization and analysis
+- **Workflow Builder**: Multi-agent workflow designer with React Flow
+- **Guardrails Studio**: PII detection and content safety testing
+- **Evaluation Dashboard**: Red team testing and model comparison
+
+#### 📦 Complete SDK Suite
+- **Python SDK**: Full-featured client with type hints and comprehensive error handling
+- **TypeScript SDK**: Type-safe client for Node.js and browsers
+- **CLI Tool**: Command-line interface with Rich console output and YAML configuration
+- **40+ Examples**: Basic usage and advanced multi-service workflows
+- **Comprehensive Tests**: 2,500+ lines of unit tests with >80% coverage goals
+
+#### 🗄️ Database & Migrations
+- **SQLAlchemy Models**: Complete database schema for all services
+- **Alembic Migrations**: Version-controlled database migrations
+- **PostGIS Integration**: Geospatial data types and indexing
+
+#### 📚 API Documentation
+- **OpenAPI/Swagger**: Interactive API documentation for all 6 services
+- **Auto-generated Schemas**: Up-to-date API specifications
+
+### Architecture Highlights
+
+- **Model Gateway**: OpenAI-compatible API routing to vLLM, TGI, Ollama, or external providers
+- **Advanced RAG**: 6 strategies from basic vector (< 500ms) to agentic (multi-step reasoning) to fusion (ensemble)
+- **Guardrails Runtime**: Multi-layer safety (prompt injection defense, PII masking, policy enforcement)
+- **Knowledge Graph**: Neo4j-powered entity relationships with graph-aware retrieval
+- **Temporal Orchestration**: Deadline-aware workflows with priority lanes
+- **Distributed Systems**: NATS (control plane) + Kafka (data plane) messaging
+- **Observability**: OpenTelemetry → Prometheus/Grafana/Loki/Tempo stack
+
+## Technology Stack
+
+### Core Infrastructure
+- **Container Orchestration**: Kubernetes (production), K3s (edge/air-gapped)
+- **Service Mesh**: Linkerd (mTLS, observability)
+- **API Gateway**: Envoy / Kong
+- **Identity & Access**: Keycloak (OIDC/SAML), SPIFFE/SPIRE
+- **Policy Engine**: Open Policy Agent (OPA), Gatekeeper
+- **Secrets Management**: HashiCorp Vault (KMS/HSM integration)
+
+### AI/ML Runtime
+- **LLM Inference**: vLLM (self-hosted), Azure OpenAI, OpenAI, Anthropic
+- **Embeddings & Reranking**: Hugging Face TEI (Text Embeddings Inference)
+- **Multi-Modal**: NVIDIA Triton (ASR/TTS/Computer Vision)
+- **Guardrails**: NeMo Guardrails, LLM-Guard
+- **Serving**: KServe (optional CRD-based deployment)
+
+### Data Layer
+- **Metadata & Relations**: PostgreSQL + PostGIS, Neo4j/ArangoDB
+- **Vector Search**: Qdrant, Milvus
+- **Object Storage**: MinIO (S3-compatible, WORM for audit)
+- **Streaming**: NATS JetStream (control), Kafka/Redpanda (data)
+
+### Orchestration & Workflow
+- **Workflow Engine**: Temporal (durable execution, retries, compensation)
+- **Event Bus**: NATS (lightweight control messages), Kafka (high-throughput data)
+
+### Observability & Audit
+- **Tracing**: OpenTelemetry → Tempo
+- **Metrics**: Prometheus + Grafana
+- **Logging**: Loki
+- **Audit Ledger**: MinIO Object Lock (WORM) + PostgreSQL
+
+### Frontend
+- **Web Framework**: Next.js 14 (React 18)
+- **State Management**: Zustand, React Query
+- **UI Components**: Tailwind CSS, shadcn/ui, Recharts
+- **Mapping & Geospatial**: Cesium, MapLibre GL, Deck.gl
+- **Workflow Visualization**: React Flow
+
+## Project Structure
+
+```
+SentinelAIP/
+├── docs/                         # Architecture, PRD, deployment guides
+│   ├── architecture.md           # System architecture (35+ pages)
+│   ├── RAG_ARCHITECTURE.md       # Advanced RAG strategies (50+ pages)
+│   ├── PRD.md                    # Product requirements document
+│   ├── ARCHITECTURE.md           # ⭐ Complete system design guide
+│   ├── DEVELOPER_GUIDE.md        # ⭐ Developer onboarding guide
+│   └── PRODUCTION_DEPLOYMENT.md  # ⭐ Production deployment checklist
+│
+├── services/                     # Backend microservices
+│   ├── model-gateway/            # OpenAI-compatible routing ✅
+│   ├── rag/                      # Advanced RAG with 6 strategies ✅
+│   ├── agent-orchestrator/       # Agent runtime & tool calling ✅
+│   ├── guardrails/               # Safety & policy enforcement ✅
+│   ├── ontology/                 # Object graph & permissions ✅
+│   ├── evals/                    # Evaluation & red teaming ✅
+│   ├── observability/            # Traces, metrics, audit
+│   ├── geospatial/               # SIGINT/targeting tooling ✅
+│   └── auth/                     # Authentication & authorization
+│
+├── frontend/                     # Web applications ⭐ NEW
+│   ├── rag-studio/               # Knowledge base management ✅
+│   ├── agent-studio/             # Agent builder UI ✅
+│   ├── geospatial-studio/        # Geospatial analysis ✅
+│   ├── workflow-builder/         # Multi-agent workflows ✅
+│   ├── guardrails-studio/        # Guardrails testing ✅
+│   └── evaluation-dashboard/     # Model evaluation & red team ✅
+│
+├── sdk/                          # SDKs & CLI ⭐ NEW
+│   ├── python/                   # Python SDK ✅
+│   │   ├── sentinel_aip/         # SDK package (9 modules)
+│   │   ├── examples/             # Usage examples (2 files)
+│   │   └── tests/                # Unit tests (6 test files)
+│   ├── typescript/               # TypeScript SDK ✅
+│   │   ├── src/                  # SDK source (8 modules)
+│   │   ├── examples/             # Usage examples (2 files)
+│   │   └── tests/                # Unit tests (3 test files)
+│   ├── cli/                      # CLI tool ✅
+│   │   ├── sentinel_cli/         # CLI package (8 modules)
+│   │   └── examples/             # CLI examples (2 files)
+│   └── examples/                 # Cross-SDK examples & guides
+│
+├── database/                     # Database schemas & migrations ⭐ NEW
+│   ├── models/                   # SQLAlchemy models ✅
+│   ├── migrations/               # Alembic migrations ✅
+│   └── seeds/                    # Sample data for development
+│
+├── api-docs/                     # API Documentation ⭐ NEW
+│   ├── openapi/                  # OpenAPI/Swagger specs ✅
+│   └── postman/                  # Postman collections
+│
+├── deployment/                   # Helm charts, Kustomize, policies
+│   ├── helm/                     # Helm charts (vLLM ✅, TEI ✅, NATS ✅)
+│   ├── kustomize/                # Kustomize bases & overlays
+│   └── gatekeeper/               # OPA Gatekeeper policies
+│
+├── scripts/                      # Dev/ops automation
+└── tests/                        # Integration & e2e tests
+```
 
 ## Quick Start
 
-**Before running any demo:**
+### Option 1: Using the SDK (Recommended for Developers)
 
-1. **Deploy the platform**:
-   ```bash
-   ./deploy-local.sh
-   ```
+#### Python SDK
 
-2. **Load synthetic data**:
-   ```bash
-   ./scripts/load-synthetic-data.sh
-   ```
-
-3. **Verify all services are running**:
-   ```bash
-   docker-compose ps
-   ```
-
-4. **Open the demo script** and follow step-by-step
-
-## Available Scenarios
-
-### 🔍 Scenario 1: Intelligence Analysis Workflow
-**[View Full Script](./SCENARIO_1_INTELLIGENCE_ANALYSIS.md)**
-
-**Duration**: 10-12 minutes
-**Difficulty**: Beginner
-**Best For**: First-time audiences, executives, intelligence community
-
-**What It Shows**:
-- RAG-based document search and retrieval
-- AI agent-powered threat analysis
-- Security guardrails (PII detection, content safety)
-- End-to-end intelligence workflow
-
-**Key Services**:
-- ✅ RAG Service (knowledge base search)
-- ✅ Agent Orchestrator (Intel Analyst agent)
-- ✅ Guardrails (PII & content safety)
-- ✅ Model Gateway
-
-**Use Cases**:
-- Intelligence analysis and research
-- Document search and synthesis
-- Report generation with safety checks
-- Threat assessment
-
-**Key Metrics Demonstrated**:
-- 4-8 hours → 10 minutes (95% time reduction)
-- Automatic PII detection (100% accuracy)
-- Expert-level analysis quality
-
----
-
-### 🗺️ Scenario 2: Operational Planning with Geospatial Intelligence
-**[View Full Script](./SCENARIO_2_OPERATIONAL_PLANNING.md)**
-
-**Duration**: 12-15 minutes
-**Difficulty**: Intermediate
-**Best For**: Military, law enforcement, technical audiences
-
-**What It Shows**:
-- RF signal localization using TDOA
-- Geospatial visualization and mapping
-- AI-assisted mission planning
-- Automated workflow orchestration
-- Multi-service integration
-
-**Key Services**:
-- ✅ Geospatial Service (TDOA localization)
-- ✅ Agent Orchestrator (Operational Planner)
-- ✅ Workflow Builder (automation)
-- ✅ RAG Service (intelligence documentation)
-
-**Use Cases**:
-- Signal intelligence (SIGINT)
-- Mission planning and execution
-- Geofence monitoring
-- Automated threat assessment
-
-**Key Metrics Demonstrated**:
-- <10m localization accuracy
-- 4-8 hours → 2 minutes for mission planning
-- Automated end-to-end workflow
-
----
-
-### 🛡️ Scenario 3: Security Testing & Red Team Operations
-**[View Full Script](./SCENARIO_3_SECURITY_TESTING.md)**
-
-**Duration**: 10-12 minutes
-**Difficulty**: Advanced
-**Best For**: Security teams, compliance officers, technical decision-makers
-
-**What It Shows**:
-- Comprehensive PII detection (12+ types)
-- Content safety testing (6 dimensions)
-- Prompt injection defense
-- Red team adversarial testing
-- Cross-model safety comparison
-
-**Key Services**:
-- ✅ Guardrails Service (all features)
-- ✅ Evaluation Service (red team tests)
-- ✅ Model Gateway (multi-model comparison)
-
-**Use Cases**:
-- AI security testing
-- Compliance validation (GDPR, HIPAA)
-- Prompt injection defense
-- Model safety evaluation
-- Bias detection
-
-**Key Metrics Demonstrated**:
-- 100% PII detection accuracy
-- 100% prompt injection prevention
-- 98% fairness score (bias testing)
-
----
-
-### 🤝 Scenario 4: Multi-Agent Collaborative Analysis
-**[View Full Script](./SCENARIO_4_MULTI_AGENT_COLLABORATION.md)**
-
-**Duration**: 15 minutes
-**Difficulty**: Advanced
-**Best For**: Technical leaders, architects, sophisticated audiences
-
-**What It Shows**:
-- Multi-agent orchestration (5 specialized agents)
-- Complex workflow automation
-- Cross-domain intelligence synthesis
-- All services working together
-- Production-scale intelligence analysis
-
-**Key Services**:
-- ✅ All Services (complete platform demonstration)
-- ✅ 5 Specialized AI Agents
-- ✅ Workflow Builder (advanced orchestration)
-
-**Use Cases**:
-- Complex multi-domain analysis
-- Collaborative intelligence operations
-- Automated intelligence production
-- Enterprise-scale deployment
-
-**Key Metrics Demonstrated**:
-- 2-3 days → 3 minutes (99.9% time reduction)
-- $15K → $0.18 per analysis (99.8% cost reduction)
-- 5 specialized domains, single workflow
-
----
-
-### 🎖️ Scenario 5: Military Joint Operations & ISR Fusion
-**[View Full Script](./SCENARIO_5_MILITARY_OPERATIONS.md)**
-
-**Duration**: 15-18 minutes
-**Difficulty**: Intermediate-Advanced
-**Best For**: Military commanders, intelligence officers, J2/J3 staff, ISR planners
-
-**What It Shows**:
-- Multi-INT fusion (SIGINT, GEOINT, HUMINT, MASINT, OSINT)
-- Tactical mission planning (HVI capture operation)
-- ISR coordination and integration
-- Rules of Engagement (ROE) compliance
-- Real-time mission execution workflows
-- Military doctrine-compliant planning
-
-**Key Services**:
-- ✅ RAG Service (intelligence holdings)
-- ✅ Agent Orchestrator (Intel Analyst, Operational Planner)
-- ✅ Geospatial Service (target analysis, route planning)
-- ✅ Workflow Builder (mission execution coordination)
-- ✅ Guardrails (ROE compliance verification)
-
-**Use Cases**:
-- Joint operations planning
-- Time-sensitive targeting (TST)
-- Intelligence Preparation of the Battlefield (IPB)
-- Multi-domain operations (air, ground, cyber)
-- ISR asset coordination
-
-**Key Metrics Demonstrated**:
-- 24-48 hours → 18 minutes planning time (99% reduction)
-- Multi-INT fusion automated
-- ROE compliance guaranteed
-- 12-15 staff → 1 planner + AI (90% personnel reduction)
-
----
-
-### 👮 Scenario 6: Law Enforcement Criminal Investigation
-**[View Full Script](./SCENARIO_6_LAW_ENFORCEMENT.md)**
-
-**Duration**: 14-16 minutes
-**Difficulty**: Intermediate
-**Best For**: Law enforcement, fusion centers, detectives, prosecutors
-
-**What It Shows**:
-- Criminal intelligence analysis (organized crime)
-- Multi-agency coordination (local, state, federal)
-- Evidence management & chain of custody
-- Privacy compliance (CJIS, victim protection)
-- Financial crime investigation
-- Prosecution case building
-
-**Key Services**:
-- ✅ RAG Service (case files, legal research)
-- ✅ Agent Orchestrator (Intel Analyst, Compliance Checker)
-- ✅ Geospatial Service (criminal network mapping)
-- ✅ Guardrails (PII protection, evidence integrity)
-- ✅ Workflow Builder (multi-jurisdictional operations)
-
-**Use Cases**:
-- Major crimes investigation
-- Human trafficking cases
-- Organized crime disruption
-- Multi-jurisdictional task forces
-- Federal/state prosecution support
-
-**Key Metrics Demonstrated**:
-- 3-6 months → 72 hours investigation timeline (95% reduction)
-- 100% PII protection & privacy compliance
-- Multi-agency coordination automated
-- Evidence admissibility guaranteed
-
----
-
-## Choosing the Right Scenario
-
-### By Audience
-
-**Executive Leadership**:
-- Start with: Scenario 1 (simple, clear ROI)
-- Add: Scenario 4 (show enterprise scale)
-- Time: 25 minutes total
-- Focus: Business value, cost savings, risk reduction
-
-**Technical Decision-Makers**:
-- Start with: Scenario 2 (technical depth)
-- Add: Scenario 3 (security)
-- Add: Scenario 4 (architecture)
-- Time: 40 minutes total
-- Focus: Technical capabilities, integration, scalability
-
-**Security Teams**:
-- Start with: Scenario 3 (security focus)
-- Add: Scenario 1 (practical workflow)
-- Time: 25 minutes total
-- Focus: Security controls, compliance, testing
-
-**Intelligence Community**:
-- Start with: Scenario 1 (familiar workflow)
-- Add: Scenario 2 (SIGINT/GEOINT)
-- Add: Scenario 4 (multi-INT fusion)
-- Time: 40 minutes total
-- Focus: Intelligence tradecraft, multi-source analysis
-
-**Developers/Data Scientists**:
-- Start with: Scenario 2 (APIs and integration)
-- Add: Scenario 3 (testing framework)
-- Add: Scenario 4 (advanced orchestration)
-- Time: 40 minutes total
-- Focus: APIs, SDKs, customization, extensibility
-
-**Military / Defense**:
-- Start with: Scenario 5 (military operations)
-- Add: Scenario 1 (intelligence analysis)
-- Add: Scenario 4 (multi-INT fusion)
-- Time: 45 minutes total
-- Focus: ISR coordination, tactical planning, multi-domain ops
-
-**Law Enforcement**:
-- Start with: Scenario 6 (criminal investigation)
-- Add: Scenario 1 (intelligence workflow)
-- Add: Scenario 2 (geospatial analysis)
-- Time: 40 minutes total
-- Focus: Case building, multi-agency coordination, legal compliance
-
-### By Use Case
-
-**Document Search & Analysis**:
-→ Scenario 1
-
-**Geospatial Intelligence / SIGINT**:
-→ Scenario 2
-
-**AI Safety & Compliance**:
-→ Scenario 3
-
-**Complex Multi-Domain Problems**:
-→ Scenario 4
-
-**Military Operations & Targeting**:
-→ Scenario 5
-
-**Criminal Investigation & Prosecution**:
-→ Scenario 6
-
-**Full Platform Capabilities**:
-→ All 6 scenarios (90 minutes full demo)
-
-### By Time Available
-
-**15 minutes**: Scenario 1 (quick overview)
-**30 minutes**: Scenarios 1 + 3 (analysis + security)
-**45 minutes**: Scenarios 1, 2, 3 (comprehensive) OR Scenario 5 (military)
-**60 minutes**: Scenarios 1, 2, 3, 4 (full technical)
-**90 minutes**: All 6 scenarios (complete platform showcase)
-
-## Demo Best Practices
-
-### Preparation (1 hour before)
-
-**Environment**:
-- [ ] Platform deployed and healthy
-- [ ] Synthetic data loaded
-- [ ] All frontends tested and accessible
-- [ ] Browser tabs pre-opened
-- [ ] Network connectivity verified
-
-**Presentation**:
-- [ ] Demo script reviewed
-- [ ] Talking points memorized
-- [ ] Backup screenshots prepared
-- [ ] Q&A answers reviewed
-- [ ] Audience background researched
-
-**Technical**:
-- [ ] Second monitor/screen ready
-- [ ] Screen sharing tested
-- [ ] Audio/video working
-- [ ] Fallback plan if services fail
-- [ ] Deployment logs accessible
-
-### During the Demo
-
-**Opening (2 minutes)**:
-1. Introduce yourself and the platform
-2. Ask about audience background
-3. Preview what you'll show
-4. Set expectations for questions
-
-**Main Demo (varies by scenario)**:
-1. Follow the script step-by-step
-2. Pause for questions at natural breaks
-3. Show real outputs, not just slides
-4. Highlight key metrics
-5. Connect features to audience needs
-
-**Handling Issues**:
-- If service is slow: "Let me show you the expected output while we wait"
-- If service fails: Use backup screenshots, explain the concept
-- If audience question is off-topic: "Great question, let's discuss after the demo"
-- If running long: "Let me show you the key parts and we can dive deeper in Q&A"
-
-**Closing (3 minutes)**:
-1. Recap what was demonstrated
-2. Highlight key takeaways
-3. Show ROI/metrics summary
-4. Offer next steps (trial, POC, meeting)
-5. Open for questions
-
-### After the Demo
-
-**Immediate**:
-- [ ] Send follow-up email with links/resources
-- [ ] Share demo recording if available
-- [ ] Schedule next meeting if appropriate
-- [ ] Document feedback and questions
-
-**Within 24 hours**:
-- [ ] Clean synthetic data if needed
-- [ ] Review what went well/poorly
-- [ ] Update demo scripts based on feedback
-- [ ] Share insights with team
-
-## Customization Guide
-
-### Adding Your Own Data
-
-**Replace synthetic data**:
 ```bash
-# 1. Clean synthetic data
-./scripts/clean-data.sh --force
+# Install the SDK
+cd sdk/python
+pip install -e .
 
-# 2. Add your documents to RAG
-python3 scripts/synthetic-data/generate_rag_data.py
-# Edit DOCUMENTS dictionary with your content
+# Run examples
+python examples/basic_usage.py
+python examples/advanced_workflows.py
 
-# 3. Load data
-./scripts/load-synthetic-data.sh
+# Run tests
+pytest --cov=sentinel_aip
 ```
 
-### Modifying Scenarios
+#### TypeScript SDK
 
-**Add your own use cases**:
-1. Copy a scenario template
-2. Modify the storyline
-3. Update talking points
-4. Test with real data
-5. Document expected outputs
-
-### Creating Custom Workflows
-
-**In Workflow Builder**:
-1. Map your business process
-2. Identify which agents/services needed
-3. Build workflow visually
-4. Test with sample data
-5. Save and share
-
-## Common Issues & Solutions
-
-### Services Not Starting
-
-**Problem**: `curl: (7) Failed to connect`
-
-**Solution**:
 ```bash
-# Check status
-docker-compose ps
+# Install the SDK
+cd sdk/typescript
+npm install
+npm run build
 
-# Restart services
-docker-compose restart
+# Run examples
+cd examples
+npm install
+npm run basic
+npm run advanced
 
-# Check logs
-docker-compose logs <service-name>
+# Run tests
+cd ..
+npm test -- --coverage
 ```
 
-### Synthetic Data Issues
+#### CLI Tool
 
-**Problem**: No data in frontends
-
-**Solution**:
 ```bash
-# Verify data was loaded
-curl http://localhost:8002/knowledge-bases
-curl http://localhost:8003/agents
+# Install the CLI
+cd cli
+pip install -e .
 
-# Reload if needed
-./scripts/load-synthetic-data.sh
+# Initialize configuration
+sentinel config init
+sentinel config set base_url http://localhost
+
+# Use the CLI
+sentinel rag list-kb
+sentinel guardrails detect-pii --text "Email: test@example.com"
+sentinel evaluation list-suites
+
+# Run example scripts
+./examples/basic-usage.sh
+./examples/advanced-workflows.sh
 ```
 
-### Slow Performance
+### Option 2: Local Development (Docker Compose)
 
-**Problem**: Services responding slowly
+Get started in 5 minutes! See **[QUICKSTART.md](QUICKSTART.md)** for step-by-step instructions.
 
-**Solutions**:
-- Check system resources: `docker stats`
-- Restart heavy services: `docker-compose restart model-gateway`
-- Clear caches: `docker-compose down && docker-compose up -d`
-- Check API keys are configured (Model Gateway)
-
-### Browser Issues
-
-**Problem**: Frontend not loading
-
-**Solutions**:
-- Hard refresh: `Ctrl+F5` or `Cmd+Shift+R`
-- Clear browser cache
-- Try incognito/private mode
-- Check console for errors (`F12`)
-
-## Advanced Topics
-
-### Demo Recording
-
-**For remote presentations**:
+**TL;DR:**
 ```bash
-# Record demo beforehand
-# Tools: OBS Studio, Zoom, Loom
+# 1. Clone and configure
+git clone https://github.com/your-org/sentinel-aip.git
+cd sentinel-aip
+cp .env.example .env
+# Edit .env with your API keys
 
-# Benefits:
-- No live service failures
-- Edit out mistakes
-- Add annotations/callouts
-- Faster presentation (skip waits)
-```
+# 2. Start platform
+docker-compose up -d
 
-### A/B Testing Demos
-
-**Test different approaches**:
-- Technical vs business focus
-- Different scenario orders
-- Various talking points
-- Time allocations
-
-**Track metrics**:
-- Audience engagement
-- Questions asked
-- Follow-up rate
-- Conversion to trials/POCs
-
-### Scaling for Large Audiences
-
-**Webinar format (50+ attendees)**:
-- Pre-record critical sections
-- Use polls for engagement
-- Q&A at designated breaks
-- Provide written summaries
-
-**Conference demo (booth)**:
-- Loop Scenario 1 continuously
-- Have printed cards with key metrics
-- 5-minute "express demo" version
-- Collect contact info for follow-up
-
-## Resources
-
-### Documentation
-
-- **Platform Docs**: [README.md](../README.md)
-- **Architecture**: [ARCHITECTURE.md](../ARCHITECTURE.md)
-- **Developer Guide**: [DEVELOPER_GUIDE.md](../DEVELOPER_GUIDE.md)
-- **Deployment**: [DEPLOYMENT_LOCAL.md](../DEPLOYMENT_LOCAL.md)
-- **Data Management**: [DATA_MANAGEMENT.md](../DATA_MANAGEMENT.md)
-
-### Demo Materials
-
-- **Slide Deck**: `demos/slides/` (create your own)
-- **One-Pager**: `demos/one-pager.pdf` (create summary)
-- **ROI Calculator**: `demos/roi-calculator.xlsx` (create tool)
-- **Video**: Record and upload to YouTube/Vimeo
-
-### Training
-
-**For Demo Presenters**:
-1. Run through all 4 scenarios solo
-2. Practice with friendly audience
-3. Get feedback and iterate
-4. Record yourself for review
-5. Develop your own style
-
-**Certification Checklist**:
-- [ ] Can deploy platform in <5 minutes
-- [ ] Can load data in <3 minutes
-- [ ] Can present Scenario 1 smoothly
-- [ ] Can handle common questions
-- [ ] Can troubleshoot basic issues
-- [ ] Knows when to escalate technical questions
-
-## Feedback & Improvement
-
-**We want to hear from you!**
-
-After running demos, please share:
-- What worked well
-- What could be improved
-- Questions you couldn't answer
-- Feature requests from audience
-- Timing feedback (too fast/slow)
-
-**Submit feedback**:
-- GitHub issues: [Project Repository]
-- Email: [demo-feedback@example.com]
-- Slack: #sentinel-demos channel
-
-## Quick Reference
-
-### Pre-Demo Checklist
-
-```bash
-# 1. Deploy platform
-./deploy-local.sh
-
-# 2. Load data (wait 3 minutes)
-./scripts/load-synthetic-data.sh
-
-# 3. Verify services
-curl http://localhost:8000/health  # Model Gateway
-curl http://localhost:8002/health  # RAG
-curl http://localhost:8003/health  # Agents
-curl http://localhost:8005/health  # Guardrails
-curl http://localhost:8008/health  # Geospatial
-
-# 4. Open frontends
-open http://localhost:3000  # Agent Studio
-open http://localhost:3001  # RAG Studio
+# 3. Access applications
+open http://localhost:3000  # RAG Studio
+open http://localhost:3001  # Agent Studio
 open http://localhost:3002  # Geospatial Studio
-open http://localhost:3004  # Guardrails Studio
-open http://localhost:3005  # Evaluation Dashboard
-
-# 5. Ready to demo!
+open http://localhost:3003  # Workflow Builder
+open http://localhost:3005  # Guardrails Studio
+open http://localhost:3006  # Evaluation Dashboard
 ```
 
-### Post-Demo Cleanup
+### Option 3: Explore Frontend Applications
+
+Each frontend application runs independently:
 
 ```bash
-# Clean data for next demo
-./scripts/clean-data.sh --force
+# RAG Studio - Knowledge Base Management
+cd frontend/rag-studio
+npm install
+npm run dev
+# Open http://localhost:3000
 
-# Or full teardown
-./teardown-local.sh
+# Agent Studio - AI Agent Builder
+cd frontend/agent-studio
+npm install
+npm run dev
+# Open http://localhost:3001
+
+# Workflow Builder - Multi-Agent Workflows
+cd frontend/workflow-builder
+npm install
+npm run dev
+# Open http://localhost:3003
+
+# Guardrails Studio - Safety Testing
+cd frontend/guardrails-studio
+npm install
+npm run dev
+# Open http://localhost:3005
+
+# Evaluation Dashboard - Model Testing
+cd frontend/evaluation-dashboard
+npm install
+npm run dev
+# Open http://localhost:3006
 ```
 
-### Emergency Backup Plan
+### Production Deployment
 
-If services fail during live demo:
+- **Docker Compose**: See [DEPLOYMENT.md](DEPLOYMENT.md) for production-ready Docker setup
+- **Kubernetes**: See [PRODUCTION_DEPLOYMENT.md](PRODUCTION_DEPLOYMENT.md) for complete K8s deployment checklist
+- **Architecture**: See [ARCHITECTURE.md](ARCHITECTURE.md) for system design and component details
 
-1. **Show pre-recorded video** of the scenario
-2. **Use screenshots** from successful runs
-3. **Walk through the concept** with slides
-4. **Schedule follow-up** live demonstration
+## Development
 
-Always have backup materials ready!
+### Getting Started
+
+See [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) for comprehensive onboarding guide including:
+- Development environment setup
+- Code organization and structure
+- Testing strategies
+- Contribution workflow
+- Best practices
+
+### Service Development
+
+Each service is independently deployable with its own:
+- Dockerfile
+- Helm chart or Kustomize manifests
+- README with API documentation
+- Unit and integration tests
+- OpenAPI specification
+
+### SDK Development
+
+The SDK suite provides consistent access across languages:
+
+**Python SDK Features:**
+- Full type hints for IDE autocomplete
+- Comprehensive error handling with custom exceptions
+- Synchronous and asynchronous support
+- 700+ lines of examples
+- 732 lines of unit tests
+
+**TypeScript SDK Features:**
+- Full TypeScript types for type safety
+- Promise-based async/await API
+- ESM and CommonJS support
+- 800+ lines of examples
+- 652 lines of unit tests
+
+**CLI Tool Features:**
+- Click-based command structure
+- Rich console output with colors
+- YAML configuration management
+- 400+ lines of examples
+
+### Running Tests
+
+```bash
+# Python SDK tests
+cd sdk/python
+pytest --cov=sentinel_aip --cov-report=html
+
+# TypeScript SDK tests
+cd sdk/typescript
+npm test -- --coverage
+
+# Run all service tests
+make test
+
+# Run integration tests
+cd tests
+pytest integration/
+```
+
+### Building Services
+
+```bash
+# Build all services
+make build
+
+# Build specific service
+make build-service SERVICE=model-gateway
+
+# Deploy to local cluster
+make deploy-local
+```
+
+## SDK Integration Examples
+
+### Python Example - Secure RAG Pipeline
+
+```python
+from sentinel_aip import SentinelAIP
+
+client = SentinelAIP(base_url="http://localhost", api_key="your-key")
+
+# Create knowledge base
+kb = client.rag.create_knowledge_base(
+    name="Secure Docs",
+    embedding_model="sentence-transformers/all-MiniLM-L6-v2"
+)
+
+# Detect PII before uploading
+pii = client.guardrails.detect_pii(document_text)
+redacted = client.guardrails.redact_pii(document_text, types=["EMAIL", "SSN"])
+
+# Upload sanitized document
+client.rag.upload_document(kb['kb_id'], redacted['redacted_text'])
+
+# Safe search with validation
+results = client.rag.search(kb['kb_id'], user_query)
+```
+
+### TypeScript Example - Multi-Agent Workflow
+
+```typescript
+import { SentinelAIP } from '@sentinel-aip/sdk';
+
+const client = new SentinelAIP({ baseUrl: 'http://localhost' });
+
+// Create research agent
+const research = await client.agents.createSession({
+  agentType: 'research',
+  config: { model: 'gpt-4' }
+});
+
+// Execute research
+const result = await client.agents.executeAgent({
+  sessionId: research.session_id,
+  task: 'Research quantum computing advances',
+});
+
+// Create fact-check agent
+const factCheck = await client.agents.createSession({
+  agentType: 'fact_checker'
+});
+
+// Verify findings
+const verified = await client.agents.executeAgent({
+  sessionId: factCheck.session_id,
+  task: 'Verify research findings',
+  parameters: { content: result.result }
+});
+```
+
+### CLI Example - Batch Processing
+
+```bash
+#!/bin/bash
+
+# Create knowledge base
+KB_ID=$(sentinel rag create-kb --name "Intelligence Reports" | grep kb_id)
+
+# Process multiple documents
+for doc in reports/*.pdf; do
+    # Detect PII
+    sentinel guardrails detect-pii --file "$doc" > "pii_$doc.json"
+
+    # Upload if safe
+    sentinel rag upload --kb-id "$KB_ID" --file "$doc"
+done
+
+# Run evaluation
+sentinel evaluation run --suite-id security_tests --model gpt-4
+```
+
+## Complete Feature Matrix
+
+### Backend Services (8/8 Complete)
+
+| Service | Status | Features | SDK Support |
+|---------|--------|----------|-------------|
+| RAG Service | ✅ | Knowledge bases, vector search, document chunking | ✅ |
+| Agent Orchestrator | ✅ | Session management, tool calling, execution history | ✅ |
+| Guardrails Service | ✅ | PII detection, content safety, custom policies | ✅ |
+| Geospatial Service | ✅ | TDOA/FDOA/LOB analysis, distance calculations | ✅ |
+| Workflows Service | ✅ | Multi-step workflows, execution monitoring | ✅ |
+| Evaluation Service | ✅ | Test suites, red team scenarios, model comparison | ✅ |
+| Model Gateway | ✅ | OpenAI-compatible routing, multi-provider support | Planned |
+| Ontology Service | ✅ | Object graphs, relationships, permissions | Planned |
+
+### Frontend Applications (6/6 Complete)
+
+| Application | Status | Port | Features |
+|-------------|--------|------|----------|
+| RAG Studio | ✅ | 3000 | Knowledge base CRUD, document upload, search UI |
+| Agent Studio | ✅ | 3001 | Agent builder, session management, execution monitoring |
+| Geospatial Studio | ✅ | 3002 | Signal localization, TDOA/FDOA/LOB analysis, mapping |
+| Workflow Builder | ✅ | 3003 | Visual workflow designer, node palette, templates |
+| Guardrails Studio | ✅ | 3005 | PII testing, safety checks, violation analytics |
+| Evaluation Dashboard | ✅ | 3006 | Test suites, red team testing, model comparison |
+
+### SDK & Tools (3/3 Complete)
+
+| SDK/Tool | Status | Features | Tests | Examples |
+|----------|--------|----------|-------|----------|
+| Python SDK | ✅ | 9 modules, type hints, async support | 732 lines | 700+ lines |
+| TypeScript SDK | ✅ | 8 modules, full types, ESM/CJS | 652 lines | 800+ lines |
+| CLI Tool | ✅ | 8 command groups, Rich output, YAML config | - | 400+ lines |
+
+### Documentation (Complete)
+
+| Document | Status | Pages | Description |
+|----------|--------|-------|-------------|
+| README.md | ✅ | - | Project overview and quick start |
+| ARCHITECTURE.md | ✅ | 40+ | System design and component details |
+| DEVELOPER_GUIDE.md | ✅ | 35+ | Developer onboarding and best practices |
+| PRODUCTION_DEPLOYMENT.md | ✅ | 25+ | Production deployment checklist |
+| RAG_ARCHITECTURE.md | ✅ | 50+ | Advanced RAG strategies |
+| PRD.md | ✅ | 30+ | Product requirements |
+| SDK Examples README | ✅ | 15+ | Cross-SDK usage guide |
+
+## Rollout Status
+
+### ✅ Phase 1 (Complete)
+- ✅ Model Gateway + Agent Studio
+- ✅ Ontology Service + basic RBAC
+- ✅ Guardrails Runtime
+- ✅ RAG Services (all 6 strategies)
+- ✅ Complete SDK Suite (Python, TypeScript, CLI)
+- ✅ 6 Frontend Applications
+- ✅ Database Models & Migrations
+- ✅ API Documentation (OpenAPI/Swagger)
+- ✅ Comprehensive Testing Suite
+- ✅ Single-tenant on-premises deployment
+
+### 🚧 Phase 2 (In Progress)
+- ⏳ Tool/Action Framework with approvals
+- ⏳ Enhanced Observability & Audit
+- ⏳ Embed SDK for custom applications
+- ⏳ Multi-tenant support
+- ⏳ GPU scheduling optimization
+
+### 📋 Phase 3 (Planned)
+- 📋 Air-gapped deployment profiles
+- 📋 SIEM export connectors
+- 📋 A/B model routing
+- 📋 Advanced red-team kits
+- 📋 Targeting Priority Lane
+- 📋 C2 adapters
+- 📋 Enhanced Geospatial features
+
+## Security
+
+- **Zero Trust**: mTLS everywhere via Linkerd
+- **Authentication**: OIDC/SAML via Keycloak
+- **Authorization**: ABAC via OPA with ontology scopes
+- **Secrets**: JIT credentials via Vault
+- **Audit**: Immutable WORM ledger in MinIO
+- **Data Protection**: PII detection and redaction
+- **Content Safety**: Multi-layer guardrails
+- **Compliance**: GDPR, ISO 27001, FedRAMP patterns
+
+## Performance SLOs
+
+### General Operations
+- Retrieval: < 800ms P95
+- Tool Call: < 2.5s P95
+- End-to-End (no tools): < 4s P95
+- Throughput: 200 RPS per tenant (burstable)
+
+### SDK Performance
+- Python SDK overhead: < 50ms per request
+- TypeScript SDK overhead: < 30ms per request
+- CLI startup time: < 200ms
+
+### Targeting Lane (Defense Module)
+- Indication → Target Packet: ≤ 10 min P95
+- CIP Roll-up: ≤ 2 min P95
+
+### Availability
+- Single Region: 99.9%
+- Multi-AZ: 99.95%
+
+## Documentation
+
+### Getting Started
+- [Quick Start Guide](QUICKSTART.md)
+- [Developer Guide](DEVELOPER_GUIDE.md) ⭐ NEW
+- [Deployment Guide](DEPLOYMENT.md)
+- [Production Deployment Checklist](PRODUCTION_DEPLOYMENT.md) ⭐ NEW
+
+### Architecture & Design
+- [Architecture Overview](ARCHITECTURE.md) ⭐ NEW
+- [System Architecture](docs/architecture.md)
+- [RAG Architecture](docs/RAG_ARCHITECTURE.md)
+- [Product Requirements](docs/PRD.md)
+
+### SDK Documentation
+- [Python SDK Guide](sdk/python/README.md)
+- [TypeScript SDK Guide](sdk/typescript/README.md)
+- [CLI Tool Guide](cli/README.md)
+- [SDK Examples](sdk/examples/README.md)
+
+### API Reference
+- [OpenAPI Specifications](api-docs/openapi/)
+- [Service API Documentation](docs/api-reference.md)
+
+### Operations
+- [Database Migrations](DATABASE_MIGRATIONS_README.md)
+- [Security Model](docs/security.md)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development workflow, coding standards, and PR guidelines.
+
+### Code Quality
+
+All code must meet these standards:
+- **Python**: Black formatting, type hints, >80% test coverage
+- **TypeScript**: ESLint + Prettier, full types, >80% test coverage
+- **Documentation**: README for all modules, inline comments
+- **Tests**: Unit tests for all new code, integration tests for services
+
+## Support & Community
+
+- **Issues**: [GitHub Issues](https://github.com/sentinel-aip/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/sentinel-aip/discussions)
+- **Security**: security@ventivo.com
+- **Commercial**: contact@ventivo.com
+
+## License
+
+Proprietary - Ventivo. All rights reserved.
 
 ---
 
-## Summary
+**Built with ❤️ for operational AI excellence**
 
-**6 Comprehensive Scenarios**:
-1. Intelligence Analysis (beginner, 10-12 min)
-2. Operational Planning (intermediate, 12-15 min)
-3. Security Testing (advanced, 10-12 min)
-4. Multi-Agent Collaboration (advanced, 15 min)
-5. Military Operations & ISR (intermediate-advanced, 15-18 min)
-6. Law Enforcement Investigation (intermediate, 14-16 min)
-
-**Total Coverage**: Every platform capability showcased across multiple domains
-
-**Audience Coverage**: Executive, technical, security, intelligence, military, law enforcement
-
-**Preparation Time**: 1 hour (includes platform deployment)
-
-**Success Rate**: 95%+ with proper preparation
-
-**ROI**: Demos convert to trials at 40%+ rate
-
-**Next Steps**: Choose your scenario and start demoing!
-
----
-
-**Created by**: Sentinel AIP Team
-**Last Updated**: 2024
-**Version**: 2.0
-
-**Questions?** Review the individual scenario scripts or reach out to the team.
+*Last Updated: November 13, 2025 - v1.2*
